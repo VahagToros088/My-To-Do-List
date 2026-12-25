@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <style>
+        
+/* ==========================================
+   ULTRA PREMIUM TASK MANAGER
+   MIDNIGHT LUXURY EDITION
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --violet: #7c3aed;
+    --blue: #3b82f6;
+    --cyan: #22d3ee;
+    --green: #34d399;
+
+    --white: #ffffff;
+    --muted: #929ab5;
+
+    --glass: rgba(255,255,255,.045);
+    --line: rgba(255,255,255,.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+    padding: 45px 20px;
+
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(124,58,237,.35),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(34,211,238,.16),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(168,85,247,.14),
+            transparent 35%
+        ),
+        #070914;
+
+    overflow-x: hidden;
+
+    position: relative;
+}
+
+/* BACKGROUND LIGHT */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+}
+
+/* INPUT */
+
+#task {
+    position: relative;
+    z-index: 1;
+
+    width: min(92vw, 490px);
+    height: 68px;
+
+    padding: 0 25px;
+
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 20px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.085),
+            rgba(255,255,255,.025)
+        );
+
+    backdrop-filter: blur(25px);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.3),
+        inset 0 1px 0 rgba(255,255,255,.1);
+
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+}
+
+#task::placeholder {
+    color: #777f9b;
+}
+
+#task:hover {
+    border-color: rgba(168,85,247,.5);
+}
+
+#task:focus {
+    border-color: var(--purple);
+
+    background: rgba(168,85,247,.075);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 0 5px rgba(168,85,247,.09),
+        0 15px 45px rgba(124,58,237,.2),
+        0 0 35px rgba(168,85,247,.18);
+}
+
+/* BUTTON */
+
+#add {
+    position: relative;
+    z-index: 1;
+
+    min-width: 180px;
+
+    padding: 18px 38px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 17px;
+
+    background: linear-gradient(
+        110deg,
+        #9333ea,
+        #6d28d9,
+        #2563eb,
+        #06b6d4
+    );
+
+    background-size: 250% 250%;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(124,58,237,.35),
+        0 0 35px rgba(124,58,237,.17),
+        inset 0 1px 0 rgba(255,255,255,.2);
+
+    animation: buttonGradient 7s ease infinite;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+@keyframes buttonGradient {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+#add:hover {
+    transform: translateY(-6px) scale(1.045);
+
+    box-shadow:
+        0 18px 45px rgba(124,58,237,.5),
+        0 0 55px rgba(168,85,247,.3);
+}
+
+#add:active {
+    transform: scale(.94);
+}
+
+/* LIST */
+
+#list {
+    position: relative;
+    z-index: 1;
+
+    width: min(92vw, 600px);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-top: 15px;
+
+    list-style: none;
+}
+
+/* TASK CARD */
+
+#list li {
+    position: relative;
+
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 23px 25px 23px 68px;
+
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 21px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    backdrop-filter: blur(25px);
+
+    color: #f2efff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.2),
+        inset 0 1px 0 rgba(255,255,255,.07);
+
+    animation: cardEntrance .65s cubic-bezier(.16,1,.3,1) both;
+
+    transition:
+        transform .4s cubic-bezier(.16,1,.3,1),
+        border-color .4s ease,
+        background .4s ease,
+        box-shadow .4s ease;
+}
+
+/* CARD ENTRANCE */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* CHECK ICON */
+
+#list li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 23px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 21px;
+    height: 21px;
+
+    border: 2px solid #a855f7;
+    border-radius: 8px;
+
+    background: rgba(168,85,247,.05);
+
+    box-shadow:
+        0 0 15px rgba(168,85,247,.18);
+
+    transition: .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* CARD HOVER */
+
+#list li:hover {
+    transform: translateY(-5px) scale(1.012);
+
+    border-color: rgba(168,85,247,.48);
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(139,92,246,.15),
+            rgba(59,130,246,.07)
+        );
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.25),
+        0 0 30px rgba(139,92,246,.12),
+        inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+#list li:hover::before {
+    transform: translateY(-50%) scale(1.13);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(34,211,238,.3);
+}
+
+/* COMPLETED */
+
+#list li.done {
+    color: #858da5;
+
+    text-decoration: line-through;
+    text-decoration-color: #34d399;
+
+    border-color: rgba(52,211,153,.3);
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(16,185,129,.12),
+            rgba(16,185,129,.025)
+        );
+}
+
+/* COMPLETED CHECK */
+
+#list li.done::before {
+    content: "✓";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #061b16;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    background: linear-gradient(
+        135deg,
+        #6ee7b7,
+        #10b981
+    );
+
+    border-color: #34d399;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 20px rgba(52,211,153,.45);
+
+    animation: checkPop .35s ease;
+}
+
+@keyframes checkPop {
+    0% {
+        transform: translateY(-50%) scale(.3);
+    }
+
+    70% {
+        transform: translateY(-50%) scale(1.25);
+    }
+
+    100% {
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #070914;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #a855f7,
+        #3b82f6,
+        #22d3ee
+    );
+
+    border-radius: 20px;
+}
+
+/* TEXT SELECTION */
+
+::selection {
+    background: #9333ea;
+    color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 30px 16px;
+        gap: 19px;
+    }
+
+    #task {
+        height: 59px;
+        font-size: 14px;
+    }
+
+    #add {
+        padding: 16px 30px;
+        min-width: 155px;
+    }
+
+    #list {
+        width: 100%;
+    }
+
+    #list li {
+        min-height: 66px;
+        padding: 20px 17px 20px 58px;
+        font-size: 14px;
+    }
+
+    #list li::before {
+        left: 19px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <h1 class="title">✦ TO-DO LIST ✦</h1>
+
+    <input id="task" placeholder="Write your task...">
+
+    <button id="add">Add</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        const input = document.querySelector("#task");
+        const add = document.querySelector("#add");
+        const list = document.querySelector("#list");
+
+        add.addEventListener("click", function () {
+
+            if (input.value === "") {
+                alert("Write a task");
+            } else {
+
+                const li = document.createElement("li");
+
+                li.textContent = input.value;
+
+                li.addEventListener("click", function () {
+                    li.classList.toggle("done");
+                });
+
+                list.appendChild(li);
+
+                input.value = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
